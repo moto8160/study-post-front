@@ -5,7 +5,7 @@ export async function createUser(formData: FormData) {
   const email = formData.get('email');
   const password = formData.get('password');
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_URL}/users`, {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, email, password }),
@@ -18,7 +18,7 @@ export async function createUser(formData: FormData) {
 
   // 登録後はそのままログイン
   const result = await login(formData);
-  
+
   if (result !== 'success') {
     return 'ログインできません';
   }

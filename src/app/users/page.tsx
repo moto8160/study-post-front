@@ -4,7 +4,7 @@ import { formatDateOnly } from '@/src/utils/formatDate';
 import { UserListResponse } from '@/src/features/users/types';
 
 export default async function PostsPage() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_URL}/users`);
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users`);
   const users: UserListResponse[] = await res.json();
 
   return (
